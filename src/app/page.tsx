@@ -211,7 +211,7 @@ export default function Home() {
                         </Card>
                      ))}
                  </div>
-                <p className="text-xs text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
+                <p className="text-sm text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
             </div>
         </section>
 
@@ -226,3 +226,5 @@ export default function Home() {
       </footer>
     </div>
   );
+
+    
