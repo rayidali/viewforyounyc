@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Check, Star, Video, Send, MapPin, Calendar, Info, Youtube, Instagram, Heart, Trophy, User, MessageSquare } from "lucide-react";
 import Image from "next/image";
-import Logo from "@/components/logo";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="text-4xl font-bold text-primary mb-8 text-center uppercase tracking-widest">{children}</h2>
@@ -20,7 +19,7 @@ export default function Home() {
       {/* HEADER */}
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm">
         <Link href="/" className="flex items-center gap-2">
-            <Logo className="h-8 w-8 text-primary" />
+            <Image src="https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png" alt="View For You NYC Logo" width={32} height={32} className="h-8 w-8" />
             <h1 className="text-2xl font-bold text-primary hidden sm:block">VIEW FOR YOU NYC</h1>
         </Link>
         <div className="flex items-center gap-4">
@@ -49,7 +48,7 @@ export default function Home() {
           <div className="relative z-10 flex flex-col items-center">
             <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">View For You</h1>
             <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">NYC</h1>
-            <p className="max-w-xl text-lg mb-8 text-chart-5">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
+            <p className="max-w-xl text-lg mb-8 text-orange-500">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
             <Button asChild size="lg" className="bg-accent text-accent-foreground pixel-button">
                 <Link href="https://calendly.com/rayidam-g/apartment-tour" target="_blank">
                     <Calendar className="mr-2"/>
