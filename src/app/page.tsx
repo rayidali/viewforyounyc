@@ -129,7 +129,7 @@ export default function Home() {
                         <p className="text-sm text-foreground/80">Receive the tour videos and make your decision with confidence.</p>
                     </div>
                 </div>
-                <p className="text-center text-sm text-muted-foreground mt-8">
+                <p className="text-center text-base text-muted-foreground mt-8">
                     ⚠️ Disclaimer: I am not a licensed property broker. I am just a dude who lives in NYC providing a viewing service.
                 </p>
             </div>
@@ -211,7 +211,7 @@ export default function Home() {
                         </Card>
                      ))}
                  </div>
-                <p className="text-sm text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
+                <p className="text-base text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
             </div>
         </section>
 
@@ -226,5 +226,4 @@ export default function Home() {
       </footer>
     </div>
   );
-
-    
+}
