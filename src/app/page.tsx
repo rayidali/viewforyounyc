@@ -19,7 +19,7 @@ export default function Home() {
       {/* HEADER */}
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm">
         <Link href="/" className="flex items-center gap-2">
-            <Image src="https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png" alt="View For You NYC Logo" width={32} height={32} className="h-8 w-8" />
+            <Image src="https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png" alt="View For You NYC Logo" width={40} height={40} className="h-10 w-10" />
             <h1 className="text-2xl font-bold text-primary hidden sm:block">VIEW FOR YOU NYC</h1>
         </Link>
         <div className="flex items-center gap-4">
@@ -226,3 +226,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
