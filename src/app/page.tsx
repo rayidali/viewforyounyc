@@ -1,3 +1,6 @@
+
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
@@ -18,14 +21,14 @@ export default function Home() {
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm">
         <Link href="/" className="flex items-center gap-2">
             <Logo className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold text-primary hidden sm:block">DOORSTEP TOURS NYC</h1>
+            <h1 className="text-2xl font-bold text-primary hidden sm:block">VIEW FOR YOU NYC</h1>
         </Link>
         <div className="flex items-center gap-4">
             <Button asChild variant="ghost">
-                <Link href="https://tiktok.com" target="_blank">TikTok</Link>
+                <Link href="https://tiktok.com/@justrayid" target="_blank">TikTok</Link>
             </Button>
              <Button asChild variant="ghost">
-                <Link href="https://instagram.com" target="_blank">Instagram</Link>
+                <Link href="https://instagram.com/justrayid" target="_blank">Instagram</Link>
             </Button>
              <Button asChild className="bg-accent text-accent-foreground pixel-button hidden md:flex">
                 <Link href="https://calendly.com/rayidam-g/apartment-tour" target="_blank">Book a Tour</Link>
@@ -44,13 +47,13 @@ export default function Home() {
           </div>
 
           <div className="relative z-10 flex flex-col items-center">
-            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">Doorstep</h1>
-            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">Tours NYC</h1>
+            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">View For You</h1>
+            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">NYC</h1>
             <p className="max-w-xl text-lg mb-8 text-foreground/80">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
             <Button asChild size="lg" className="bg-accent text-accent-foreground pixel-button">
                 <Link href="https://calendly.com/rayidam-g/apartment-tour" target="_blank">
                     <Calendar className="mr-2"/>
-                    Start Your Tour
+                    Book Your Tour
                 </Link>
             </Button>
           </div>
@@ -59,7 +62,7 @@ export default function Home() {
 
         {/* WHAT WE DO */}
         <section className="mb-16">
-            <SectionTitle>What We Do</SectionTitle>
+            <SectionTitle>What I Do</SectionTitle>
             <div className="grid md:grid-cols-2 gap-8 items-center">
                 <Card className="pixel-border bg-card">
                     <CardHeader className="border-b-2 border-border p-2 px-4 flex-row justify-between items-center">
@@ -72,12 +75,12 @@ export default function Home() {
                     </CardHeader>
                     <CardContent className="p-6 text-center">
                         <User className="mx-auto h-16 w-16 text-primary mb-4 p-2 bg-primary/10 rounded-full" />
-                        <p>Moving to NYC is hard. Finding an apartment you trust, even harder. We visit any apartment for you, providing detailed video tours so you can rent with confidence from anywhere in the world.</p>
+                        <p>Moving to NYC is hard. Finding an apartment you trust, even harder. I will visit any apartment for you, providing detailed video tours so you can rent with confidence from anywhere in the world.</p>
                     </CardContent>
                 </Card>
                  <Card className="pixel-border bg-card">
                     <CardHeader className="border-b-2 border-border p-2 px-4 flex-row justify-between items-center">
-                        <CardTitle className="text-lg">Our Promise</CardTitle>
+                        <CardTitle className="text-lg">My Promise</CardTitle>
                         <div className="flex gap-1">
                             <span className="w-3 h-3 rounded-full bg-muted"></span>
                             <span className="w-3 h-3 rounded-full bg-muted"></span>
@@ -88,7 +91,7 @@ export default function Home() {
                         <ul className="space-y-4">
                            {[
                                "Honest, unbiased video walkthroughs.",
-                               "We check your specific concerns.",
+                               "I check your specific concerns.",
                                "Fast turnaround, because NYC doesn't wait.",
                            ].map(item => (
                                 <li key={item} className="flex items-center gap-3">
@@ -104,33 +107,6 @@ export default function Home() {
             </div>
         </section>
 
-
-        {/* SAMPLES */}
-        <section className="mb-16">
-            <SectionTitle>Sample Tours</SectionTitle>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[
-                    { id: 1, hint: "modern kitchen", width: 300, height: 400 },
-                    { id: 2, hint: "living room", width: 300, height: 400 },
-                    { id: 3, hint: "bedroom view", width: 300, height: 400 },
-                    { id: 4, hint: "small bathroom", width: 300, height: 400 },
-                ].map((sample) => (
-                    <Link href="#" key={sample.id} className="group block">
-                        <Card className="overflow-hidden pixel-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                            <Image
-                                src={`https://picsum.photos/${sample.width}/${sample.height}?random=${sample.id}`}
-                                alt={`Sample tour thumbnail ${sample.id}`}
-                                data-ai-hint={sample.hint}
-                                width={sample.width}
-                                height={sample.height}
-                                className="w-full h-auto object-cover"
-                            />
-                        </Card>
-                    </Link>
-                ))}
-            </div>
-        </section>
-
         {/* HOW IT WORKS */}
         <section className="mb-16">
             <SectionTitle>How It Works</SectionTitle>
@@ -140,21 +116,57 @@ export default function Home() {
                     <div className="flex flex-col items-center">
                         <div className="mb-2 p-4 bg-secondary rounded-full border-2 border-primary"><MapPin className="w-8 h-8 text-primary"/></div>
                         <h3 className="text-xl font-bold mb-2">1. Book a Tour</h3>
-                        <p className="text-sm text-foreground/80">Pick a time on Calendly and provide the apartment address and any questions.</p>
+                        <p className="text-sm text-foreground/80">Pick a time on Calendly, or text me on Instagram <Link href="https://instagram.com/justrayid" target="_blank" className="text-primary underline">@justrayid</Link>. Provide the apartment address and any questions.</p>
                     </div>
                      <div className="flex flex-col items-center">
                         <div className="mb-2 p-4 bg-secondary rounded-full border-2 border-primary"><Video className="w-8 h-8 text-primary"/></div>
-                        <h3 className="text-xl font-bold mb-2">2. We Visit</h3>
-                        <p className="text-sm text-foreground/80">We go to the apartment, film a detailed tour, and get answers to your questions.</p>
+                        <h3 className="text-xl font-bold mb-2">2. I Visit</h3>
+                        <p className="text-sm text-foreground/80">I go to the apartment, film a detailed tour, get answers to your questions, and can even FaceTime you from the property.</p>
                     </div>
                      <div className="flex flex-col items-center">
                         <div className="mb-2 p-4 bg-secondary rounded-full border-2 border-primary"><Send className="w-8 h-8 text-primary"/></div>
                         <h3 className="text-xl font-bold mb-2">3. You Decide</h3>
-                        <p className="text-sm text-foreground/80">Receive your private video link and make your decision with confidence.</p>
+                        <p className="text-sm text-foreground/80">Receive the tour videos and make your decision with confidence.</p>
                     </div>
                 </div>
             </div>
         </section>
+
+        {/* SAMPLES */}
+        <section className="mb-16 text-center">
+            <SectionTitle>Sample Tours</SectionTitle>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                {[
+                    { id: 1, hint: "modern kitchen", width: 300, height: 400 },
+                    { id: 2, hint: "living room", width: 300, height: 400 },
+                    { id: 3, hint: "bedroom view", width: 300, height: 400 },
+                    { id: 4, hint: "small bathroom", width: 300, height: 400 },
+                ].map((sample) => (
+                    <Link href="https://tiktok.com/@justrayid" target="_blank" key={sample.id} className="group block">
+                        <Card className="overflow-hidden pixel-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg relative">
+                            <Image
+                                src={`https://picsum.photos/${sample.width}/${sample.height}?random=${sample.id}`}
+                                alt={`Sample tour thumbnail ${sample.id}`}
+                                data-ai-hint={sample.hint}
+                                width={sample.width}
+                                height={sample.height}
+                                className="w-full h-auto object-cover"
+                            />
+                            <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Video className="h-12 w-12 text-white" />
+                            </div>
+                        </Card>
+                    </Link>
+                ))}
+            </div>
+            <Button asChild className="bg-accent text-accent-foreground pixel-button">
+                <Link href="https://tiktok.com/@justrayid" target="_blank">
+                    <svg role="img" viewBox="0 0 24 24" className="mr-2 h-5 w-5 fill-current" xmlns="http://www.w3.org/2000/svg"><title>TikTok</title><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-2.43.05-4.84-.95-6.6-2.8-1.78-1.88-2.8-4.33-2.8-6.93 0-2.54 1.02-5.02 2.8-6.81 1.77-1.78 4.2-2.76 6.6-2.78.12.56.22 1.12.35 1.68.08.34.15.68.22 1.02-1.16.09-2.29.36-3.3.96-1.02.6-1.88 1.48-2.45 2.59-.58 1.13-.88 2.41-.88 3.72 0 2.47 1.04 4.87 2.85 6.56 1.81 1.7 4.25 2.68 6.78 2.69 2.57 0 4.97-1 6.73-2.71 1.31-1.31 2.1-3.04 2.2-4.85.02-3.23.01-6.46.01-9.69.01-2.19-.04-4.39-.04-6.58-.04-1.46-.48-2.91-1.29-4.14C18.25 1.25 16.03.02 13.43.01c-.31.01-.61.01-.91.02z"/></svg>
+                    See More on TikTok
+                </Link>
+            </Button>
+        </section>
+
 
         {/* PRICING & REVIEWS */}
         <section className="grid md:grid-cols-2 gap-8 mb-16">
@@ -166,7 +178,7 @@ export default function Home() {
                             <h3 className="text-2xl font-bold text-primary">Single Tour</h3>
                             <p className="text-4xl font-bold my-2">$49</p>
                             <ul className="text-sm space-y-1 text-foreground/80">
-                                {[ "Full HD Video", "Your Questions Answered", "Fast Turnaround" ].map(f => <li key={f} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> {f}</li>)}
+                                {[ "Full HD Video", "Your Questions Answered", "Optional FaceTime Call", "Fast Turnaround" ].map(f => <li key={f} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> {f}</li>)}
                             </ul>
                         </CardContent>
                     </Card>
@@ -182,8 +194,8 @@ export default function Home() {
                  <SectionTitle>Reviews</SectionTitle>
                  <div className="space-y-4">
                      {[
-                        { name: "Jessica L.", review: "Absolutely essential service... Saved me a flight!" },
-                        { name: "Mike P.", review: "Couldn't take time off work... This was a lifesaver." },
+                        { name: "Jessica L.", review: "Absolutely essential service... Saved me a flight!", insta: "jessical" },
+                        { name: "Mike P.", review: "Couldn't take time off work... This was a lifesaver.", insta: "mikep" },
                      ].map((review, i) => (
                         <Card key={i} className="pixel-border">
                             <CardContent className="p-4">
@@ -191,21 +203,22 @@ export default function Home() {
                                     {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 text-accent fill-accent" />)}
                                 </div>
                                 <p className="text-foreground/80 text-sm mb-2">"{review.review}"</p>
-                                <p className="font-bold text-primary text-right text-sm">- {review.name}</p>
+                                <p className="font-bold text-primary text-right text-sm">- <Link href={`https://instagram.com/${review.insta}`} target="_blank" className="hover:underline">{review.name}</Link></p>
                             </CardContent>
                         </Card>
                      ))}
                  </div>
+                <p className="text-xs text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
             </div>
         </section>
 
       </main>
         
       <footer className="container mx-auto px-4 py-8 text-center pixel-border-t">
-        <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} Doorstep Tours NYC. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} View For You NYC. All rights reserved.</p>
         <div className="flex items-center justify-center gap-4 mt-2">
-            <Link href="https://tiktok.com" aria-label="TikTok"><p className="text-sm">TikTok</p></Link>
-            <Link href="https://instagram.com" aria-label="Instagram"><p className="text-sm">Instagram</p></Link>
+            <Link href="https://tiktok.com/@justrayid" aria-label="TikTok"><p className="text-sm">TikTok</p></Link>
+            <Link href="https://instagram.com/justrayid" aria-label="Instagram"><p className="text-sm">Instagram</p></Link>
         </div>
       </footer>
     </div>

@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Doorstep Tours NYC',
+  title: 'View For You NYC',
   description: 'Never rent an apartment sight unseen again. Get a personalized, on-demand video tour of any NYC apartment, straight to your phone.',
 };
 
