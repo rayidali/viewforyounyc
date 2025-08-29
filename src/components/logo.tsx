@@ -4,14 +4,13 @@ const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 32 32"
+      viewBox="0 0 8 8"
       className={cn("fill-current", className)}
       shapeRendering="crispEdges"
       {...props}
     >
       <title>Doorstep Tours Logo</title>
-      <path d="M4 2h24v28h-8v-12h-8v12h-8z" />
-      <path d="M12 16h8v8h-8z" />
+      <path d="M1 0h6v1h1v6H6v1H2v-1H1V1H0V0h1z m1 1v1h4V1H2z m-1 2h1v3H1V3z m6 0h1v3H7V3z m-2 1h-1v1h1V4z" />
     </svg>
   );
 };
