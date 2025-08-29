@@ -129,8 +129,8 @@ export default function Home() {
                         <p className="text-sm text-foreground/80">Receive the tour videos and make your decision with confidence.</p>
                     </div>
                 </div>
-                <p className="text-center text-xs text-muted-foreground mt-8">
-                    Disclaimer: I am not a licensed property broker. I am just a dude who lives in NYC providing a viewing service.
+                <p className="text-center text-sm text-muted-foreground mt-8">
+                    ⚠️ Disclaimer: I am not a licensed property broker. I am just a dude who lives in NYC providing a viewing service.
                 </p>
             </div>
         </section>
@@ -226,4 +226,3 @@ export default function Home() {
       </footer>
     </div>
   );
-}
