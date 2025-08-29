@@ -19,7 +19,7 @@ export default function Home() {
       {/* HEADER */}
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm">
         <Link href="/" className="flex items-center gap-2">
-            <Image src="https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png" alt="View For You NYC Logo" width={40} height={40} className="h-10 w-10" />
+            <Image src="https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png" alt="View For You NYC Logo" width={120} height={120} className="h-30 w-30" />
             <h1 className="text-2xl font-bold text-primary hidden sm:block">VIEW FOR YOU NYC</h1>
         </Link>
         <div className="flex items-center gap-4">
@@ -38,7 +38,7 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 pt-24">
         {/* HERO */}
         <section className="relative h-[50vh] flex flex-col items-center justify-center text-center overflow-hidden p-4 mb-16">
-          <div className="absolute inset-0">
+          <div className="absolute inset-0 z-0">
              <Cloud style={{ top: '10%', animationDelay: '0s' }} />
              <Cloud style={{ top: '20%', left: '70vw', width: '120px', animationDelay: '5s' }} />
              <Cloud style={{ top: '50%', left: '20vw', width: '80px', animationDelay: '12s' }} />
