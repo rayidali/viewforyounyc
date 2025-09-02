@@ -144,7 +144,7 @@ export default function Home() {
                     className="tiktok-embed col-span-1 md:col-span-2" 
                     cite="https://www.tiktok.com/@viewforyounyc/video/7545324771295153422" 
                     data-video-id="7545324771295153422" 
-                    style={{maxWidth: "605px", minWidth: "325px"}}
+                    style={{maxWidth: "325px", minWidth: "325px"}}
                 > 
                     <section> 
                         <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> tryna start something I toured this apartment for ig:Ipablopadres 
