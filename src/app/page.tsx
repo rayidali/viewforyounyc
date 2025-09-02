@@ -26,7 +26,7 @@ export default function Home() {
         </Link>
         <div className="flex items-center gap-4">
             <Button asChild variant="ghost">
-                <Link href="https://tiktok.com/@justrayid" target="_blank">TikTok</Link>
+                <Link href="https://www.tiktok.com/@viewforyounyc?is_from_webapp=1&sender_device=pc" target="_blank">TikTok</Link>
             </Button>
              <Button asChild variant="ghost">
                 <Link href="https://instagram.com/justrayid" target="_blank">Instagram</Link>
@@ -130,7 +130,7 @@ export default function Home() {
                         <p className="text-sm text-foreground/80">Receive the tour videos and make your decision with confidence.</p>
                     </div>
                 </div>
-                <p className="text-center text-base text-muted-foreground mt-8">
+                <p className="text-center text-lg text-muted-foreground mt-8">
                     ⚠️ Disclaimer: I am not a licensed property broker. I am just a dude who lives in NYC providing a viewing service.
                 </p>
             </div>
@@ -201,7 +201,7 @@ export default function Home() {
                 <Script async src="https://www.tiktok.com/embed.js"></Script>
             </div>
             <Button asChild className="bg-accent text-accent-foreground pixel-button">
-                <Link href="https://tiktok.com/@justrayid" target="_blank">
+                <Link href="https://www.tiktok.com/@viewforyounyc?is_from_webapp=1&sender_device=pc" target="_blank">
                     <svg role="img" viewBox="0 0 24 24" className="mr-2 h-5 w-5 fill-current" xmlns="http://www.w3.org/2000/svg"><title>TikTok</title><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-2.43.05-4.84-.95-6.6-2.8-1.78-1.88-2.8-4.33-2.8-6.93 0-2.54 1.02-5.02 2.8-6.81 1.77-1.78 4.2-2.76 6.6-2.78.12.56.22 1.12.35 1.68.08.34.15.68.22 1.02-1.16.09-2.29.36-3.3.96-1.02.6-1.88 1.48-2.45 2.59-.58 1.13-.88 2.41-.88 3.72 0 2.47 1.04 4.87 2.85 6.56 1.81 1.7 4.25 2.68 6.78 2.69 2.57 0 4.97-1 6.73-2.71 1.31-1.31 2.1-3.04 2.2-4.85.02-3.23.01-6.46.01-9.69.01-2.19-.04-4.39-.04-6.58-.04-1.46-.48-2.91-1.29-4.14C18.25 1.25 16.03.02 13.43.01c-.31.01-.61.01-.91.02z"/></svg>
                     See More on TikTok
                 </Link>
@@ -235,8 +235,8 @@ export default function Home() {
                  <SectionTitle>Reviews</SectionTitle>
                  <div className="space-y-4">
                      {[
-                        { name: "Jessica L.", review: "Absolutely essential service... Saved me a flight!", insta: "jessical" },
-                        { name: "Mike P.", review: "Couldn't take time off work... This was a lifesaver.", insta: "mikep" },
+                        { name: "Pablo", review: "View For You helped me and my roommate a lot while looking for a place being from out of town. If you are moving from out of town and don’t know how to look for apartments, try View For You!", insta: "Ipablopadres" },
+                        { name: "Mia", review: "very honest, reliable, and patient. makes the process very easy. Without him I wouldn't have got an apartment!", insta: "sansvisagess" },
                      ].map((review, i) => (
                         <Card key={i} className="pixel-border">
                             <CardContent className="p-4">
@@ -249,7 +249,7 @@ export default function Home() {
                         </Card>
                      ))}
                  </div>
-                <p className="text-base text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
+                <p className="text-lg text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
             </div>
         </section>
 
@@ -258,10 +258,11 @@ export default function Home() {
       <footer className="container mx-auto px-4 py-8 text-center pixel-border-t">
         <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} View For You NYC. All rights reserved.</p>
         <div className="flex items-center justify-center gap-4 mt-2">
-            <Link href="https://tiktok.com/@justrayid" aria-label="TikTok"><p className="text-sm">TikTok</p></Link>
-            <Link href="https://instagram.com/@justrayid" aria-label="Instagram"><p className="text-sm">Instagram</p></Link>
+            <Link href="https://www.tiktok.com/@viewforyounyc?is_from_webapp=1&sender_device=pc" aria-label="TikTok"><p className="text-sm">TikTok</p></Link>
+            <Link href="https://instagram.com/justrayid" aria-label="Instagram"><p className="text-sm">Instagram</p></Link>
         </div>
       </footer>
     </div>
   );
 }
+    
