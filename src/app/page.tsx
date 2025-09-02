@@ -4,6 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
+import Script from "next/script";
 import { Check, Star, Video, Send, MapPin, Calendar, Info, Youtube, Instagram, Heart, Trophy, User, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/components/logo";
@@ -138,12 +139,26 @@ export default function Home() {
         {/* SAMPLES */}
         <section className="mb-16 text-center">
             <SectionTitle>Sample Tours</SectionTitle>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <blockquote 
+                    className="tiktok-embed col-span-1 md:col-span-2" 
+                    cite="https://www.tiktok.com/@viewforyounyc/video/7545324771295153422" 
+                    data-video-id="7545324771295153422" 
+                    style={{maxWidth: "605px", minWidth: "325px"}}
+                > 
+                    <section> 
+                        <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> tryna start something I toured this apartment for ig:Ipablopadres 
+                        <a title="nycapartment" target="_blank" href="https://www.tiktok.com/tag/nycapartment?refer=embed">#nycapartment</a> 
+                        <a title="apartmenthunting" target="_blank" href="https://www.tiktok.com/tag/apartmenthunting?refer=embed">#apartmenthunting</a> 
+                        <a title="nycapartmenttour" target="_blank" href="https://www.tiktok.com/tag/nycapartmenttour?refer=embed">#nycapartmenttour</a> 
+                        <a target="_blank" title="♬ original sound - rayid" href="https://www.tiktok.com/music/original-sound-7545324861662055181?refer=embed">♬ original sound - rayid</a> 
+                    </section> 
+                </blockquote> 
+                <Script async src="https://www.tiktok.com/embed.js"></Script>
+
                 {[
-                    { id: 1, href: "https://www.tiktok.com/@viewforyounyc/video/7545324771295153422", hint: "modern kitchen", width: 300, height: 400 },
                     { id: 2, href: "https://www.tiktok.com/@viewforyounyc/video/7545327172232154382", hint: "living room", width: 300, height: 400 },
                     { id: 3, href: "https://www.tiktok.com/@viewforyounyc/video/7545328670940876045", hint: "bedroom view", width: 300, height: 400 },
-                    { id: 4, href: "https://www.tiktok.com/@viewforyounyc/video/7545331713518439735", hint: "small bathroom", width: 300, height: 400 },
                 ].map((sample) => (
                     <Link href={sample.href} target="_blank" key={sample.id} className="group block">
                         <Card className="overflow-hidden pixel-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg relative">
@@ -221,7 +236,7 @@ export default function Home() {
         <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} View For You NYC. All rights reserved.</p>
         <div className="flex items-center justify-center gap-4 mt-2">
             <Link href="https://tiktok.com/@justrayid" aria-label="TikTok"><p className="text-sm">TikTok</p></Link>
-            <Link href="https://instagram.com/justrayid" aria-label="Instagram"><p className="text-sm">Instagram</p></Link>
+            <Link href="https://instagram.com/@justrayid" aria-label="Instagram"><p className="text-sm">Instagram</p></Link>
         </div>
       </footer>
     </div>
