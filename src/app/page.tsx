@@ -244,7 +244,10 @@ export default function Home() {
                                     {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 text-accent fill-accent" />)}
                                 </div>
                                 <p className="text-foreground/80 text-sm mb-2">"{review.review}"</p>
-                                <p className="font-bold text-primary text-right text-sm">- <Link href={`https://instagram.com/${review.insta}`} target="_blank" className="hover:underline">{review.name}</Link></p>
+                                <div className="text-right">
+                                  <p className="font-bold text-primary text-sm">- {review.name}</p>
+                                  <Link href={`https://instagram.com/${review.insta}`} target="_blank" className="text-sm text-muted-foreground hover:underline">@{review.insta}</Link>
+                                </div>
                             </CardContent>
                         </Card>
                      ))}
@@ -266,3 +269,5 @@ export default function Home() {
   );
 }
     
+
+  
