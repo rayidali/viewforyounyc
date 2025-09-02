@@ -139,9 +139,9 @@ export default function Home() {
         {/* SAMPLES */}
         <section className="mb-16 text-center">
             <SectionTitle>Sample Tours</SectionTitle>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 justify-items-center">
                 <blockquote 
-                    className="tiktok-embed col-span-1 md:col-span-2" 
+                    className="tiktok-embed" 
                     cite="https://www.tiktok.com/@viewforyounyc/video/7545324771295153422" 
                     data-video-id="7545324771295153422" 
                     style={{maxWidth: "325px", minWidth: "325px"}}
@@ -153,29 +153,52 @@ export default function Home() {
                         <a title="nycapartmenttour" target="_blank" href="https://www.tiktok.com/tag/nycapartmenttour?refer=embed">#nycapartmenttour</a> 
                         <a target="_blank" title="♬ original sound - rayid" href="https://www.tiktok.com/music/original-sound-7545324861662055181?refer=embed">♬ original sound - rayid</a> 
                     </section> 
-                </blockquote> 
+                </blockquote>
+                <blockquote 
+                    className="tiktok-embed" 
+                    cite="https://www.tiktok.com/@viewforyounyc/video/7545327172232154382" 
+                    data-video-id="7545327172232154382" 
+                    style={{maxWidth: "325px", minWidth: "325px"}}
+                > 
+                    <section> 
+                        <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> another apartment i toured for ig:sansvisagess 
+                        <a title="nycapartment" target="_blank" href="https://www.tiktok.com/tag/nycapartment?refer=embed">#nycapartment</a> 
+                        <a title="nycapartmenttour" target="_blank" href="https://www.tiktok.com/tag/nycapartmenttour?refer=embed">#nycapartmenttour</a> 
+                        <a title="nycapartmentsearch" target="_blank" href="https://www.tiktok.com/tag/nycapartmentsearch?refer=embed">#nycapartmentsearch</a> 
+                        <a title="apartmenthunting" target="_blank" href="https://www.tiktok.com/tag/apartmenthunting?refer=embed">#apartmenthunting</a> 
+                        <a target="_blank" title="♬ original sound - rayid" href="https://www.tiktok.com/music/original-sound-7545327259096304397?refer=embed">♬ original sound - rayid</a> 
+                    </section> 
+                </blockquote>
+                <blockquote 
+                    className="tiktok-embed" 
+                    cite="https://www.tiktok.com/@viewforyounyc/video/7545328670940876045" 
+                    data-video-id="7545328670940876045" 
+                    style={{maxWidth: "325px", minWidth: "325px"}}
+                > 
+                    <section> 
+                        <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> another tour i did on behalf of someone who wanted to be anonymous  
+                        <a title="nycapartment" target="_blank" href="https://www.tiktok.com/tag/nycapartment?refer=embed">#nycapartment</a> 
+                        <a title="nycapartmenttour" target="_blank" href="https://www.tiktok.com/tag/nycapartmenttour?refer=embed">#nycapartmenttour</a> 
+                        <a title="nycapartmentsearch" target="_blank" href="https://www.tiktok.com/tag/nycapartmentsearch?refer=embed">#nycapartmentsearch</a> 
+                        <a target="_blank" title="♬ original sound - rayid" href="https://www.tiktok.com/music/original-sound-7545328738458258190?refer=embed">♬ original sound - rayid</a> 
+                    </section> 
+                </blockquote>
+                <blockquote 
+                    className="tiktok-embed" 
+                    cite="https://www.tiktok.com/@viewforyounyc/video/7545331713518439735" 
+                    data-video-id="7545331713518439735" 
+                    style={{maxWidth: "325px", minWidth: "325px"}}
+                > 
+                    <section> 
+                        <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> an apartment tour i did on behalf of ig:nicoleoleoe 
+                        <a title="nycapartmentsearch" target="_blank" href="https://www.tiktok.com/tag/nycapartmentsearch?refer=embed">#nycapartmentsearch</a> 
+                        <a title="nycapartmenttour" target="_blank" href="https://www.tiktok.com/tag/nycapartmenttour?refer=embed">#nycapartmenttour</a> 
+                        <a title="nycapartments" target="_blank" href="https://www.tiktok.com/tag/nycapartments?refer=embed">#nycapartments</a> 
+                        <a title="apartmenttour" target="_blank" href="https://www.tiktok.com/tag/apartmenttour?refer=embed">#apartmenttour</a> 
+                        <a target="_blank" title="♬ original sound rayid" href="https://www.tiktok.com/music/original-sound-rayid-0?refer=embed">♬ original sound rayid</a> 
+                    </section> 
+                </blockquote>
                 <Script async src="https://www.tiktok.com/embed.js"></Script>
-
-                {[
-                    { id: 2, href: "https://www.tiktok.com/@viewforyounyc/video/7545327172232154382", hint: "living room", width: 300, height: 400 },
-                    { id: 3, href: "https://www.tiktok.com/@viewforyounyc/video/7545328670940876045", hint: "bedroom view", width: 300, height: 400 },
-                ].map((sample) => (
-                    <Link href={sample.href} target="_blank" key={sample.id} className="group block">
-                        <Card className="overflow-hidden pixel-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg relative">
-                            <Image
-                                src={`https://picsum.photos/${sample.width}/${sample.height}?random=${sample.id}`}
-                                alt={`Sample tour thumbnail ${sample.id}`}
-                                data-ai-hint={sample.hint}
-                                width={sample.width}
-                                height={sample.height}
-                                className="w-full h-auto object-cover"
-                            />
-                            <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <Video className="h-12 w-12 text-white" />
-                            </div>
-                        </Card>
-                    </Link>
-                ))}
             </div>
             <Button asChild className="bg-accent text-accent-foreground pixel-button">
                 <Link href="https://tiktok.com/@justrayid" target="_blank">
@@ -242,5 +265,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
