@@ -147,7 +147,7 @@ export default function Home() {
                     style={{maxWidth: "325px", minWidth: "325px"}}
                 > 
                     <section> 
-                        <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> tryna start something I toured this apartment for ig:Ipablopadres 
+                        <a target="_blank" title="@viewforyounyc" href="https://www.tiktok.com/@viewforyounyc?refer=embed">@viewforyounyc</a> tryna start something I toured this apartment for ig:lpablopadres 
                         <a title="nycapartment" target="_blank" href="https://www.tiktok.com/tag/nycapartment?refer=embed">#nycapartment</a> 
                         <a title="apartmenthunting" target="_blank" href="https://www.tiktok.com/tag/apartmenthunting?refer=embed">#apartmenthunting</a> 
                         <a title="nycapartmenttour" target="_blank" href="https://www.tiktok.com/tag/nycapartmenttour?refer=embed">#nycapartmenttour</a> 
@@ -235,7 +235,7 @@ export default function Home() {
                  <SectionTitle>Reviews</SectionTitle>
                  <div className="space-y-4">
                      {[
-                        { name: "Pablo", review: "View For You helped me and my roommate a lot while looking for a place being from out of town. If you are moving from out of town and don’t know how to look for apartments, try View For You!", insta: "Ipablopadres" },
+                        { name: "Pablo", review: "View For You helped me and my roommate a lot while looking for a place being from out of town. If you are moving from out of town and don’t know how to look for apartments, try View For You!", insta: "lpablopadres" },
                         { name: "Mia", review: "very honest, reliable, and patient. makes the process very easy. Without him I wouldn't have got an apartment!", insta: "sansvisagess" },
                      ].map((review, i) => (
                         <Card key={i} className="pixel-border">
