@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import Link from "next/link";
 import { Check, Star, Video, Send, MapPin, MessageSquare, Instagram, User, Mail } from "lucide-react";
-import Image from "next/image";
 import Logo from "@/components/logo";
 import dynamic from "next/dynamic";
 
@@ -146,8 +145,8 @@ export default function Home() {
                 <CardContent className="p-6 md:p-8">
                     <div className="flex flex-col md:flex-row gap-8 items-center">
                         <div className="shrink-0">
-                            <Image
-                                src="/rayid.jpg"
+                            <img
+                                src="https://i.postimg.cc/PJ12cBvJ/IMG-9475-4.jpg"
                                 alt="Rayid"
                                 width={180}
                                 height={180}
