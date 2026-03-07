@@ -1,11 +1,13 @@
 
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import Link from "next/link";
 import Script from "next/script";
-import { Check, Star, Video, Send, MapPin, Calendar, Info, Youtube, Instagram, Heart, Trophy, User, MessageSquare } from "lucide-react";
+import { Check, Star, Video, Send, MapPin, MessageSquare, Info, Youtube, Instagram, Heart, Trophy, User, Mail } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/components/logo";
 import dynamic from "next/dynamic";
@@ -19,6 +21,8 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 const Cloud = ({ style }: { style: React.CSSProperties }) => <div className="cloud" style={style} />;
 
 export default function Home() {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       {/* HEADER */}
@@ -34,8 +38,9 @@ export default function Home() {
              <Button asChild variant="ghost">
                 <Link href="https://instagram.com/justrayid" target="_blank">Instagram</Link>
             </Button>
-             <Button asChild className="bg-accent text-accent-foreground pixel-button hidden md:flex">
-                <Link href="https://calendly.com/rayidam-g/apartment-tour" target="_blank">Book a Tour</Link>
+             <Button onClick={() => setContactOpen(true)} className="bg-accent text-accent-foreground pixel-button hidden md:flex">
+                <MessageSquare className="mr-2 h-4 w-4" />
+                Get in Touch
             </Button>
         </div>
       </header>
@@ -54,11 +59,9 @@ export default function Home() {
             <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">View For You</h1>
             <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">NYC</h1>
             <p className="max-w-2xl text-lg mb-8 text-orange-500 whitespace-nowrap">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
-            <Button asChild size="lg" className="bg-accent text-accent-foreground pixel-button">
-                <Link href="https://calendly.com/rayidam-g/apartment-tour" target="_blank">
-                    <Calendar className="mr-2"/>
-                    Book Your Tour
-                </Link>
+            <Button onClick={() => setContactOpen(true)} size="lg" className="bg-accent text-accent-foreground pixel-button">
+                <MessageSquare className="mr-2"/>
+                Book Your Tour
             </Button>
           </div>
           <NYCSkyline3D />
@@ -119,8 +122,8 @@ export default function Home() {
                 <div className="relative grid md:grid-cols-3 gap-8 text-center">
                     <div className="flex flex-col items-center">
                         <div className="mb-2 p-4 bg-secondary rounded-full border-2 border-primary"><MapPin className="w-8 h-8 text-primary"/></div>
-                        <h3 className="text-xl font-bold mb-2">1. Book a Tour</h3>
-                        <p className="text-sm text-foreground/80">Pick a time on Calendly, or text me on Instagram <Link href="https://instagram.com/justrayid" target="_blank" className="text-primary underline">@justrayid</Link>. Provide the apartment address and any questions.</p>
+                        <h3 className="text-xl font-bold mb-2">1. Reach Out</h3>
+                        <p className="text-sm text-foreground/80">DM me on Instagram <Link href="https://ig.me/m/justrayid" target="_blank" className="text-primary underline">@justrayid</Link> with the apartment address and any questions you have.</p>
                     </div>
                      <div className="flex flex-col items-center">
                         <div className="mb-2 p-4 bg-secondary rounded-full border-2 border-primary"><Video className="w-8 h-8 text-primary"/></div>
@@ -261,6 +264,40 @@ export default function Home() {
 
       </main>
         
+      {/* CONTACT MODAL */}
+      <Dialog open={contactOpen} onOpenChange={setContactOpen}>
+        <DialogContent className="pixel-border bg-card sm:max-w-md">
+          <DialogHeader className="text-center sm:text-center">
+            <DialogTitle className="text-2xl font-bold text-primary uppercase tracking-wider">Get in Touch</DialogTitle>
+            <DialogDescription className="text-foreground/80">
+              The best way to reach me is via Instagram DM.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-4 pt-2">
+            <Button asChild size="lg" className="bg-accent text-accent-foreground pixel-button w-full">
+              <Link href="https://ig.me/m/justrayid" target="_blank">
+                <Instagram className="mr-2 h-5 w-5" />
+                DM me @justrayid
+              </Link>
+            </Button>
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-border" />
+              <span className="text-xs text-muted-foreground uppercase tracking-wider">or</span>
+              <div className="h-px flex-1 bg-border" />
+            </div>
+            <div className="text-center">
+              <p className="text-sm text-muted-foreground mb-2">{"Don't have Instagram? Email me instead."}</p>
+              <Button asChild variant="outline" className="pixel-border w-full">
+                <Link href="mailto:rayidam@clemson.edu">
+                  <Mail className="mr-2 h-4 w-4" />
+                  rayidam@clemson.edu
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <footer className="container mx-auto px-4 py-8 text-center pixel-border-t">
         <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} View For You NYC. All rights reserved.</p>
         <div className="flex items-center justify-center gap-4 mt-2">
