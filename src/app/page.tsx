@@ -82,7 +82,7 @@ export default function Home() {
                     </CardHeader>
                     <CardContent className="p-6 text-center">
                         <User className="mx-auto h-16 w-16 text-primary mb-4 p-2 bg-primary/10 rounded-full" />
-                        <p>Moving to NYC is hard. Finding an apartment you trust, even harder. I will visit any apartment for you, providing detailed video tours so you can rent with confidence from anywhere in the world.</p>
+                        <p>Moving to NYC is hard. Finding an apartment you trust, even harder. I will visit any apartment for you, providing detailed video tours and even FaceTime you live from the property so you can rent with confidence from anywhere in the world.</p>
                     </CardContent>
                 </Card>
                  <Card className="pixel-border bg-card">
