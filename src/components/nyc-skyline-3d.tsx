@@ -1,357 +1,315 @@
 "use client";
 
-import { useRef, useMemo, useEffect, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useRef, useEffect, useCallback } from "react";
 import * as THREE from "three";
 
-// ── Building data for recognizable NYC skyline ──────────────────────────
-// Each building: [x, width, depth, height, special?]
-// Heights are relative — tallest building (One WTC) = 1.0
-
+// ── Building definition ─────────────────────────────────────────────────
 interface BuildingDef {
   x: number;
   w: number;
-  d: number;
   h: number;
   type?: "wtc" | "empire" | "chrysler" | "hudson" | "tower" | "basic";
   windowRows?: number;
   windowCols?: number;
 }
 
-// A section of NYC skyline (~30 units wide, will tile)
+// ── Skyline section (~30 units wide, tiles seamlessly) ──────────────────
 function createSkylineSection(offset: number): BuildingDef[] {
   return [
-    // Far left - basic buildings
-    { x: offset + 0, w: 1.2, d: 0.8, h: 2.0, type: "basic", windowRows: 4, windowCols: 2 },
-    { x: offset + 1.5, w: 0.8, d: 0.6, h: 1.5, type: "basic", windowRows: 3, windowCols: 1 },
-    { x: offset + 2.5, w: 1.5, d: 1.0, h: 3.2, type: "tower", windowRows: 6, windowCols: 3 },
-    { x: offset + 4.2, w: 0.6, d: 0.5, h: 1.8, type: "basic", windowRows: 3, windowCols: 1 },
-    { x: offset + 5.0, w: 1.0, d: 0.8, h: 2.5, type: "basic", windowRows: 5, windowCols: 2 },
-
-    // Empire State Building area
-    { x: offset + 6.5, w: 1.4, d: 1.0, h: 5.5, type: "empire", windowRows: 10, windowCols: 3 },
-    { x: offset + 8.0, w: 0.9, d: 0.7, h: 2.0, type: "basic", windowRows: 4, windowCols: 2 },
-    { x: offset + 9.0, w: 1.1, d: 0.8, h: 2.8, type: "basic", windowRows: 5, windowCols: 2 },
-
-    // Chrysler Building area
-    { x: offset + 10.5, w: 1.2, d: 0.9, h: 4.8, type: "chrysler", windowRows: 9, windowCols: 2 },
-    { x: offset + 11.8, w: 0.7, d: 0.5, h: 1.6, type: "basic", windowRows: 3, windowCols: 1 },
-    { x: offset + 12.5, w: 1.3, d: 0.9, h: 3.0, type: "tower", windowRows: 6, windowCols: 3 },
-
-    // One WTC area
-    { x: offset + 14.0, w: 0.8, d: 0.6, h: 2.2, type: "basic", windowRows: 4, windowCols: 1 },
-    { x: offset + 15.0, w: 1.6, d: 1.2, h: 7.0, type: "wtc", windowRows: 14, windowCols: 3 },
-    { x: offset + 16.8, w: 1.0, d: 0.8, h: 3.5, type: "tower", windowRows: 7, windowCols: 2 },
-
-    // Hudson Yards
-    { x: offset + 18.2, w: 1.4, d: 1.0, h: 5.0, type: "hudson", windowRows: 10, windowCols: 3 },
-    { x: offset + 19.8, w: 0.9, d: 0.7, h: 2.3, type: "basic", windowRows: 4, windowCols: 2 },
-    { x: offset + 20.8, w: 1.1, d: 0.8, h: 3.8, type: "tower", windowRows: 7, windowCols: 2 },
-
-    // More fill buildings
-    { x: offset + 22.2, w: 0.7, d: 0.5, h: 1.4, type: "basic", windowRows: 3, windowCols: 1 },
-    { x: offset + 23.0, w: 1.5, d: 1.0, h: 4.2, type: "tower", windowRows: 8, windowCols: 3 },
-    { x: offset + 24.8, w: 0.8, d: 0.6, h: 2.6, type: "basic", windowRows: 5, windowCols: 2 },
-    { x: offset + 25.8, w: 1.2, d: 0.9, h: 3.4, type: "tower", windowRows: 6, windowCols: 2 },
-    { x: offset + 27.2, w: 0.6, d: 0.5, h: 1.8, type: "basic", windowRows: 3, windowCols: 1 },
-    { x: offset + 28.0, w: 1.0, d: 0.8, h: 2.9, type: "basic", windowRows: 5, windowCols: 2 },
-    { x: offset + 29.2, w: 0.7, d: 0.5, h: 1.2, type: "basic", windowRows: 2, windowCols: 1 },
+    { x: offset + 0, w: 1.2, h: 2.0, type: "basic", windowRows: 4, windowCols: 2 },
+    { x: offset + 1.5, w: 0.8, h: 1.5, type: "basic", windowRows: 3, windowCols: 1 },
+    { x: offset + 2.5, w: 1.5, h: 3.2, type: "tower", windowRows: 6, windowCols: 3 },
+    { x: offset + 4.2, w: 0.6, h: 1.8, type: "basic", windowRows: 3, windowCols: 1 },
+    { x: offset + 5.0, w: 1.0, h: 2.5, type: "basic", windowRows: 5, windowCols: 2 },
+    { x: offset + 6.5, w: 1.4, h: 5.5, type: "empire", windowRows: 10, windowCols: 3 },
+    { x: offset + 8.0, w: 0.9, h: 2.0, type: "basic", windowRows: 4, windowCols: 2 },
+    { x: offset + 9.0, w: 1.1, h: 2.8, type: "basic", windowRows: 5, windowCols: 2 },
+    { x: offset + 10.5, w: 1.2, h: 4.8, type: "chrysler", windowRows: 9, windowCols: 2 },
+    { x: offset + 11.8, w: 0.7, h: 1.6, type: "basic", windowRows: 3, windowCols: 1 },
+    { x: offset + 12.5, w: 1.3, h: 3.0, type: "tower", windowRows: 6, windowCols: 3 },
+    { x: offset + 14.0, w: 0.8, h: 2.2, type: "basic", windowRows: 4, windowCols: 1 },
+    { x: offset + 15.0, w: 1.6, h: 7.0, type: "wtc", windowRows: 14, windowCols: 3 },
+    { x: offset + 16.8, w: 1.0, h: 3.5, type: "tower", windowRows: 7, windowCols: 2 },
+    { x: offset + 18.2, w: 1.4, h: 5.0, type: "hudson", windowRows: 10, windowCols: 3 },
+    { x: offset + 19.8, w: 0.9, h: 2.3, type: "basic", windowRows: 4, windowCols: 2 },
+    { x: offset + 20.8, w: 1.1, h: 3.8, type: "tower", windowRows: 7, windowCols: 2 },
+    { x: offset + 22.2, w: 0.7, h: 1.4, type: "basic", windowRows: 3, windowCols: 1 },
+    { x: offset + 23.0, w: 1.5, h: 4.2, type: "tower", windowRows: 8, windowCols: 3 },
+    { x: offset + 24.8, w: 0.8, h: 2.6, type: "basic", windowRows: 5, windowCols: 2 },
+    { x: offset + 25.8, w: 1.2, h: 3.4, type: "tower", windowRows: 6, windowCols: 2 },
+    { x: offset + 27.2, w: 0.6, h: 1.8, type: "basic", windowRows: 3, windowCols: 1 },
+    { x: offset + 28.0, w: 1.0, h: 2.9, type: "basic", windowRows: 5, windowCols: 2 },
+    { x: offset + 29.2, w: 0.7, h: 1.2, type: "basic", windowRows: 2, windowCols: 1 },
   ];
 }
 
-// ── Color palette matching site theme ───────────────────────────────────
+const SECTION_WIDTH = 30;
+
+// ── Colors ──────────────────────────────────────────────────────────────
 const COLORS = {
-  buildingDark: "#4338CA",    // Darkest - silhouette buildings
-  buildingMid: "#5B4FD9",     // Mid buildings
-  buildingLight: "#7C6FE8",   // Lighter buildings (back layer)
-  windowLit: "#FDE68A",       // Warm yellow lit windows
-  windowDim: "#3730A3",       // Darker unlit windows
-  sky: "transparent",
-  antenna: "#312E81",
-  spire: "#A5B4FC",           // Light spire tip
+  buildingDark: 0x4338ca,
+  buildingMid: 0x5b4fd9,
+  buildingLight: 0x7c6fe8,
+  spire: 0xa5b4fc,
 };
 
-// ── Window texture generator ────────────────────────────────────────────
-function createWindowTexture(rows: number, cols: number, litProbability = 0.35): THREE.CanvasTexture {
-  const cellW = 16;
-  const cellH = 12;
+// ── Window texture ──────────────────────────────────────────────────────
+function createWindowTexture(rows: number, cols: number, litProb = 0.35): THREE.CanvasTexture {
+  const cw = 16, ch = 12;
   const canvas = document.createElement("canvas");
-  canvas.width = cols * cellW;
-  canvas.height = rows * cellH;
+  canvas.width = cols * cw;
+  canvas.height = rows * ch;
   const ctx = canvas.getContext("2d")!;
-
-  // Building face color
-  ctx.fillStyle = "#00000000";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const lit = Math.random() < litProbability;
-      const px = c * cellW + 3;
-      const py = r * cellH + 2;
-      const ww = cellW - 6;
-      const wh = cellH - 4;
-
+      const lit = Math.random() < litProb;
       if (lit) {
-        const brightness = 0.5 + Math.random() * 0.5;
-        const r_val = Math.floor(253 * brightness);
-        const g_val = Math.floor(230 * brightness);
-        const b_val = Math.floor(138 * brightness);
-        ctx.fillStyle = `rgb(${r_val},${g_val},${b_val})`;
+        const b = 0.5 + Math.random() * 0.5;
+        ctx.fillStyle = `rgb(${Math.floor(253 * b)},${Math.floor(230 * b)},${Math.floor(138 * b)})`;
       } else {
         ctx.fillStyle = "rgba(20, 20, 60, 0.4)";
       }
-      ctx.fillRect(px, py, ww, wh);
+      ctx.fillRect(c * cw + 3, r * ch + 2, cw - 6, ch - 4);
     }
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.magFilter = THREE.NearestFilter;
-  texture.minFilter = THREE.NearestFilter;
-  return texture;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  return tex;
 }
 
-// ── Single Building Component ───────────────────────────────────────────
-function Building({ def, layerZ, colorOverride }: { def: BuildingDef; layerZ: number; colorOverride: string }) {
-  const meshRef = useRef<THREE.Group>(null);
-  const windowsRef = useRef<THREE.Mesh>(null);
+// ── Build a single building as a THREE.Group ────────────────────────────
+function buildBuilding(def: BuildingDef, color: number, litProb: number): THREE.Group {
+  const group = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color });
+  const depth = 0.6;
 
-  const windowTexture = useMemo(() => {
-    if (typeof document === "undefined") return null;
-    return createWindowTexture(
-      def.windowRows || 4,
-      def.windowCols || 2,
-      layerZ < 0 ? 0.25 : 0.4
-    );
-  }, [def.windowRows, def.windowCols, layerZ]);
+  // Main body
+  const geo = new THREE.BoxGeometry(def.w, def.h, depth);
+  const body = new THREE.Mesh(geo, mat);
+  body.position.set(def.x, def.h / 2, 0);
+  group.add(body);
 
-  // Twinkling windows
-  useFrame(({ clock }) => {
-    if (windowsRef.current && windowTexture) {
-      // Every ~3 seconds, randomly flip a window
-      const t = clock.getElapsedTime();
-      if (Math.floor(t * 2) % 3 === 0 && Math.random() < 0.01) {
-        const canvas = windowTexture.image as HTMLCanvasElement;
-        const ctx = canvas.getContext("2d")!;
-        const cols = def.windowCols || 2;
-        const rows = def.windowRows || 4;
-        const cellW = 16;
-        const cellH = 12;
-        const rc = Math.floor(Math.random() * rows);
-        const cc = Math.floor(Math.random() * cols);
-        const lit = Math.random() < 0.5;
-        const px = cc * cellW + 3;
-        const py = rc * cellH + 2;
+  // Windows on front face
+  const rows = def.windowRows || 4;
+  const cols = def.windowCols || 2;
+  const winTex = createWindowTexture(rows, cols, litProb);
+  const winMat = new THREE.MeshBasicMaterial({ map: winTex, transparent: true });
+  const winGeo = new THREE.PlaneGeometry(def.w * 0.85, def.h * 0.9);
+  const winMesh = new THREE.Mesh(winGeo, winMat);
+  winMesh.position.set(def.x, def.h / 2, depth / 2 + 0.01);
+  (winMesh as unknown as { _winTex: THREE.CanvasTexture })._winTex = winTex;
+  (winMesh as unknown as { _rows: number })._rows = rows;
+  (winMesh as unknown as { _cols: number })._cols = cols;
+  group.add(winMesh);
 
-        if (lit) {
-          const brightness = 0.5 + Math.random() * 0.5;
-          ctx.fillStyle = `rgb(${Math.floor(253 * brightness)},${Math.floor(230 * brightness)},${Math.floor(138 * brightness)})`;
-        } else {
-          ctx.fillStyle = "rgba(20, 20, 60, 0.4)";
-        }
-        ctx.fillRect(px, py, cellW - 6, cellH - 4);
-        windowTexture.needsUpdate = true;
-      }
+  // Antenna / spire
+  const antennaH =
+    def.type === "wtc" ? 1.5 :
+    def.type === "empire" ? 1.2 :
+    def.type === "chrysler" ? 0.8 : 0;
+
+  if (antennaH > 0) {
+    const aMat = new THREE.MeshBasicMaterial({ color: COLORS.spire });
+    const aGeo = new THREE.BoxGeometry(0.08, antennaH, 0.08);
+    const antenna = new THREE.Mesh(aGeo, aMat);
+    antenna.position.set(def.x, def.h + antennaH / 2, 0);
+    group.add(antenna);
+  }
+
+  // Empire State stepped top
+  if (def.type === "empire") {
+    const s1 = new THREE.Mesh(new THREE.BoxGeometry(def.w * 0.7, 0.6, depth * 0.7), mat);
+    s1.position.set(def.x, def.h + 0.3, 0);
+    group.add(s1);
+    const s2 = new THREE.Mesh(new THREE.BoxGeometry(def.w * 0.4, 0.4, depth * 0.4), mat);
+    s2.position.set(def.x, def.h + 0.7, 0);
+    group.add(s2);
+  }
+
+  // Chrysler tiered crown
+  if (def.type === "chrysler") {
+    const spireMat = new THREE.MeshBasicMaterial({ color: COLORS.spire });
+    const c1 = new THREE.Mesh(new THREE.BoxGeometry(def.w * 0.8, 0.5, depth * 0.8), spireMat);
+    c1.position.set(def.x, def.h + 0.25, 0);
+    group.add(c1);
+    const c2 = new THREE.Mesh(new THREE.BoxGeometry(def.w * 0.5, 0.4, depth * 0.5), spireMat);
+    c2.position.set(def.x, def.h + 0.6, 0);
+    group.add(c2);
+  }
+
+  // WTC tapered top
+  if (def.type === "wtc") {
+    const t1 = new THREE.Mesh(new THREE.BoxGeometry(def.w * 0.6, 0.4, depth * 0.6), mat);
+    t1.position.set(def.x, def.h + 0.2, 0);
+    group.add(t1);
+  }
+
+  return group;
+}
+
+// ── Build a full layer ──────────────────────────────────────────────────
+function buildLayer(color: number, litProb: number): THREE.Group {
+  const layer = new THREE.Group();
+  const sections = [
+    ...createSkylineSection(0),
+    ...createSkylineSection(SECTION_WIDTH),
+    ...createSkylineSection(SECTION_WIDTH * 2),
+  ];
+  for (const def of sections) {
+    layer.add(buildBuilding(def, color, litProb));
+  }
+  return layer;
+}
+
+// ── Stars ───────────────────────────────────────────────────────────────
+function createStars(): THREE.Points {
+  const positions = new Float32Array(150 * 3);
+  for (let i = 0; i < 150; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 80;
+    positions[i * 3 + 1] = Math.random() * 10 + 4;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 5;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const mat = new THREE.PointsMaterial({ size: 0.08, color: 0xc7d2fe, transparent: true, opacity: 0.6, sizeAttenuation: true });
+  return new THREE.Points(geo, mat);
+}
+
+// ── Twinkle random windows across a layer ───────────────────────────────
+function twinkleWindows(layer: THREE.Group) {
+  layer.traverse((child) => {
+    const obj = child as unknown as { _winTex?: THREE.CanvasTexture; _rows?: number; _cols?: number };
+    if (!obj._winTex) return;
+    if (Math.random() > 0.005) return; // rare per frame
+
+    const tex = obj._winTex;
+    const canvas = tex.image as HTMLCanvasElement;
+    const ctx = canvas.getContext("2d")!;
+    const rows = obj._rows!;
+    const cols = obj._cols!;
+    const cw = 16, ch = 12;
+    const r = Math.floor(Math.random() * rows);
+    const c = Math.floor(Math.random() * cols);
+    const lit = Math.random() < 0.5;
+
+    if (lit) {
+      const b = 0.5 + Math.random() * 0.5;
+      ctx.fillStyle = `rgb(${Math.floor(253 * b)},${Math.floor(230 * b)},${Math.floor(138 * b)})`;
+    } else {
+      ctx.fillStyle = "rgba(20, 20, 60, 0.4)";
     }
+    ctx.fillRect(c * cw + 3, r * ch + 2, cw - 6, ch - 4);
+    tex.needsUpdate = true;
   });
-
-  const antennaHeight = def.type === "empire" ? 1.2 : def.type === "chrysler" ? 0.8 : def.type === "wtc" ? 1.5 : 0;
-
-  return (
-    <group ref={meshRef} position={[def.x, def.h / 2, layerZ]}>
-      {/* Main building body */}
-      <mesh>
-        <boxGeometry args={[def.w, def.h, def.d]} />
-        <meshStandardMaterial color={colorOverride} />
-      </mesh>
-
-      {/* Windows overlay on front face */}
-      {windowTexture && (
-        <mesh ref={windowsRef} position={[0, 0, def.d / 2 + 0.01]}>
-          <planeGeometry args={[def.w * 0.9, def.h * 0.9]} />
-          <meshBasicMaterial map={windowTexture} transparent />
-        </mesh>
-      )}
-
-      {/* Antenna/spire for special buildings */}
-      {antennaHeight > 0 && (
-        <mesh position={[0, def.h / 2 + antennaHeight / 2, 0]}>
-          <boxGeometry args={[0.08, antennaHeight, 0.08]} />
-          <meshStandardMaterial color={COLORS.spire} emissive={COLORS.spire} emissiveIntensity={0.3} />
-        </mesh>
-      )}
-
-      {/* Empire State: stepped top */}
-      {def.type === "empire" && (
-        <>
-          <mesh position={[0, def.h / 2 + 0.3, 0]}>
-            <boxGeometry args={[def.w * 0.7, 0.6, def.d * 0.7]} />
-            <meshStandardMaterial color={colorOverride} />
-          </mesh>
-          <mesh position={[0, def.h / 2 + 0.7, 0]}>
-            <boxGeometry args={[def.w * 0.4, 0.4, def.d * 0.4]} />
-            <meshStandardMaterial color={colorOverride} />
-          </mesh>
-        </>
-      )}
-
-      {/* Chrysler: triangular top detail */}
-      {def.type === "chrysler" && (
-        <>
-          <mesh position={[0, def.h / 2 + 0.25, 0]}>
-            <boxGeometry args={[def.w * 0.8, 0.5, def.d * 0.8]} />
-            <meshStandardMaterial color={COLORS.spire} />
-          </mesh>
-          <mesh position={[0, def.h / 2 + 0.6, 0]}>
-            <boxGeometry args={[def.w * 0.5, 0.4, def.d * 0.5]} />
-            <meshStandardMaterial color={COLORS.spire} />
-          </mesh>
-        </>
-      )}
-
-      {/* WTC: tapered look */}
-      {def.type === "wtc" && (
-        <mesh position={[0, def.h / 2 + 0.2, 0]}>
-          <boxGeometry args={[def.w * 0.6, 0.4, def.d * 0.6]} />
-          <meshStandardMaterial color={colorOverride} />
-        </mesh>
-      )}
-    </group>
-  );
 }
 
-// ── Skyline Layer (scrolls at different speeds for parallax) ────────────
-function SkylineLayer({ speed, zPos, color, opacity }: { speed: number; zPos: number; color: string; opacity: number }) {
-  const groupRef = useRef<THREE.Group>(null);
-  const SECTION_WIDTH = 30;
+// ── Main Component ──────────────────────────────────────────────────────
+export default function NYCSkyline3D() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cleanupRef = useRef<(() => void) | null>(null);
 
-  const buildings = useMemo(() => {
-    // Create 3 sections for seamless tiling
-    return [
-      ...createSkylineSection(0),
-      ...createSkylineSection(SECTION_WIDTH),
-      ...createSkylineSection(SECTION_WIDTH * 2),
-    ];
-  }, []);
+  const init = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
 
-  useFrame((_, delta) => {
-    if (!groupRef.current) return;
-    groupRef.current.position.x -= speed * delta;
-    // Reset when a full section has scrolled by
-    if (groupRef.current.position.x <= -SECTION_WIDTH) {
-      groupRef.current.position.x += SECTION_WIDTH;
-    }
-  });
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
 
-  return (
-    <group ref={groupRef}>
-      {buildings.map((def, i) => (
-        <Building key={i} def={def} layerZ={zPos} colorOverride={color} />
-      ))}
-    </group>
-  );
-}
-
-// ── Stars/particles ─────────────────────────────────────────────────────
-function Stars() {
-  const points = useMemo(() => {
-    const positions = new Float32Array(200 * 3);
-    for (let i = 0; i < 200; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 80;
-      positions[i * 3 + 1] = Math.random() * 12 + 4;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 5;
-    }
-    return positions;
-  }, []);
-
-  const ref = useRef<THREE.Points>(null);
-
-  useFrame(({ clock }) => {
-    if (ref.current) {
-      const mat = ref.current.material as THREE.PointsMaterial;
-      mat.opacity = 0.4 + Math.sin(clock.getElapsedTime() * 0.5) * 0.2;
-    }
-  });
-
-  return (
-    <points ref={ref}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[points, 3]}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.08}
-        color="#C7D2FE"
-        transparent
-        opacity={0.6}
-        sizeAttenuation
-      />
-    </points>
-  );
-}
-
-// ── Camera controller ───────────────────────────────────────────────────
-function CameraSetup() {
-  const { camera } = useThree();
-  useEffect(() => {
+    // Scene + Camera
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
     camera.position.set(15, 3.5, 12);
     camera.lookAt(15, 3, 0);
-  }, [camera]);
-  return null;
-}
 
-// ── Main Scene ──────────────────────────────────────────────────────────
-function Scene() {
-  return (
-    <>
-      <CameraSetup />
-      <ambientLight intensity={0.3} />
-      <directionalLight position={[10, 15, 5]} intensity={0.4} color="#818CF8" />
-      <directionalLight position={[-5, 10, -5]} intensity={0.2} color="#A5B4FC" />
+    // Layers at different z-depths and speeds
+    const backLayer = buildLayer(COLORS.buildingLight, 0.2);
+    backLayer.position.z = -3;
+    scene.add(backLayer);
 
-      <Stars />
+    const midLayer = buildLayer(COLORS.buildingMid, 0.3);
+    midLayer.position.z = -1;
+    scene.add(midLayer);
 
-      {/* Background layer - lighter, slower */}
-      <SkylineLayer speed={0.5} zPos={-3} color={COLORS.buildingLight} opacity={0.6} />
+    const frontLayer = buildLayer(COLORS.buildingDark, 0.4);
+    frontLayer.position.z = 1;
+    scene.add(frontLayer);
 
-      {/* Mid layer */}
-      <SkylineLayer speed={1.0} zPos={-1} color={COLORS.buildingMid} opacity={0.8} />
+    // Stars
+    const stars = createStars();
+    scene.add(stars);
 
-      {/* Foreground layer - darkest, fastest */}
-      <SkylineLayer speed={1.5} zPos={1} color={COLORS.buildingDark} opacity={1} />
-    </>
-  );
-}
+    // Animation
+    let animId = 0;
+    let lastTime = performance.now();
 
-// ── Exported Component ──────────────────────────────────────────────────
-export default function NYCSkyline3D() {
-  const [mounted, setMounted] = useState(false);
+    const layers = [
+      { group: backLayer, speed: 0.5 },
+      { group: midLayer, speed: 1.0 },
+      { group: frontLayer, speed: 1.5 },
+    ];
 
-  useEffect(() => {
-    setMounted(true);
+    function animate() {
+      animId = requestAnimationFrame(animate);
+      const now = performance.now();
+      const delta = (now - lastTime) / 1000;
+      lastTime = now;
+
+      for (const l of layers) {
+        l.group.position.x -= l.speed * delta;
+        if (l.group.position.x <= -SECTION_WIDTH) {
+          l.group.position.x += SECTION_WIDTH;
+        }
+        twinkleWindows(l.group);
+      }
+
+      // Pulse stars
+      const starMat = stars.material as THREE.PointsMaterial;
+      starMat.opacity = 0.4 + Math.sin(now * 0.0005) * 0.2;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Resize handler
+    const onResize = () => {
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener("resize", onResize);
+
+    // Cleanup
+    cleanupRef.current = () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", onResize);
+      renderer.dispose();
+      container.removeChild(renderer.domElement);
+    };
   }, []);
 
-  if (!mounted) {
-    // Fallback to the old SVG during SSR / initial load
-    return (
-      <div
-        className="absolute bottom-0 left-0 right-0 h-32 bg-repeat-x bg-[url('/cityscape.svg')] animate-[pan_20s_linear_infinite]"
-        style={{ backgroundSize: "auto 100%" }}
-      />
-    );
-  }
+  useEffect(() => {
+    init();
+    return () => {
+      cleanupRef.current?.();
+    };
+  }, [init]);
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 h-40 md:h-52">
-      <Canvas
-        gl={{ antialias: false, alpha: true }}
-        dpr={[1, 1.5]}
-        style={{ background: "transparent" }}
-      >
-        <Scene />
-      </Canvas>
-    </div>
+    <div
+      ref={containerRef}
+      className="absolute bottom-0 left-0 right-0 h-40 md:h-52"
+    />
   );
 }
