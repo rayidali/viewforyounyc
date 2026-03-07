@@ -8,6 +8,9 @@ import Script from "next/script";
 import { Check, Star, Video, Send, MapPin, Calendar, Info, Youtube, Instagram, Heart, Trophy, User, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/components/logo";
+import dynamic from "next/dynamic";
+
+const NYCSkyline3D = dynamic(() => import("@/components/nyc-skyline-3d"), { ssr: false });
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="text-4xl font-bold text-primary mb-8 text-center uppercase tracking-widest">{children}</h2>
@@ -58,7 +61,7 @@ export default function Home() {
                 </Link>
             </Button>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-20 bg-repeat-x bg-[url('/cityscape.svg')] animate-[pan_20s_linear_infinite]" style={{backgroundSize: 'auto 100%'}}></div>
+          <NYCSkyline3D />
         </section>
 
         {/* WHAT WE DO */}
