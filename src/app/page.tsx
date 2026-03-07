@@ -99,6 +99,7 @@ export default function Home() {
                            {[
                                "Honest, unbiased video walkthroughs.",
                                "I check your specific concerns.",
+                               "Option to FaceTime you live from the property.",
                                "Fast turnaround, because NYC doesn't wait.",
                            ].map(item => (
                                 <li key={item} className="flex items-center gap-3">
