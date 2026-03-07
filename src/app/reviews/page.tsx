@@ -113,7 +113,7 @@ export default function ReviewsPage() {
         </nav>
       </header>
 
-      <main className="container mx-auto px-4 py-8 pt-28">
+      <main className="container mx-auto px-4 py-8 pt-36">
         <div className="mb-8">
           <Button asChild variant="outline" size="sm" className="pixel-border">
             <Link href="/">
