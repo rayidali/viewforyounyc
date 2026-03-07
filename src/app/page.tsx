@@ -32,13 +32,9 @@ interface Review {
   insta?: string;
   movingFrom?: string;
   heardFrom?: string;
+  verified: boolean;
   createdAt: number;
 }
-
-const SEED_REVIEWS: Review[] = [
-  { name: "Pablo", review: "View For You helped me and my roommate a lot while looking for a place being from out of town. If you are moving from out of town and don't know how to look for apartments, try View For You!", rating: 5, insta: "lpablopadres", createdAt: 0 },
-  { name: "Mia", review: "very honest, reliable, and patient. makes the process very easy. Without him I wouldn't have got an apartment!", rating: 5, insta: "sansvisagess", createdAt: 1 },
-];
 
 const ACCESS_CODE = "RAYIDNYC786";
 
@@ -48,7 +44,7 @@ export default function Home() {
   const [codeVerified, setCodeVerified] = useState(false);
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState(false);
-  const [reviews, setReviews] = useState<Review[]>(SEED_REVIEWS);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -66,12 +62,9 @@ export default function Home() {
       try {
         const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
         const snapshot = await getDocs(q);
-        if (!snapshot.empty) {
-          const firestoreReviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Review));
-          setReviews([...firestoreReviews, ...SEED_REVIEWS]);
-        }
-      } catch {
-        // Firestore not configured yet — just show seed reviews
+        setReviews(snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Review)));
+      } catch (err) {
+        console.error("Failed to fetch reviews:", err);
       }
     }
     fetchReviews();
@@ -98,6 +91,7 @@ export default function Home() {
         insta: formInsta.trim().replace("@", "") || undefined,
         movingFrom: formMovingFrom.trim() || undefined,
         heardFrom: formHeardFrom.trim() || undefined,
+        verified: true,
         createdAt: Date.now(),
       };
       const docRef = await addDoc(collection(db, "reviews"), newReview);
