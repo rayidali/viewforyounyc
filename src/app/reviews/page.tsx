@@ -101,29 +101,31 @@ export default function ReviewsPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm">
-        <Link href="/" className="flex items-center gap-2">
-          <Logo className="h-24 w-24" />
-          <h1 className="text-2xl font-bold text-primary hidden sm:block">VIEW FOR YOU NYC</h1>
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-3 sm:p-4 bg-background/80 backdrop-blur-sm">
+        <Link href="/" className="flex items-center gap-2 min-w-0">
+          <Logo className="h-16 w-16 sm:h-24 sm:w-24 shrink-0" />
+          <h1 className="text-lg sm:text-2xl font-bold text-primary hidden sm:block truncate">VIEW FOR YOU NYC</h1>
         </Link>
-        <div className="flex items-center gap-4">
-          <Button asChild variant="ghost">
+        <nav className="flex items-center gap-1 sm:gap-3">
+          <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm min-h-[44px] min-w-[44px] hidden sm:inline-flex">
             <Link href="https://instagram.com/justrayid" target="_blank">Instagram</Link>
           </Button>
-        </div>
+        </nav>
       </header>
 
       <main className="container mx-auto px-4 py-8 pt-28">
-        <div className="mb-6">
-          <Link href="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Link>
+        <div className="mb-8">
+          <Button asChild variant="outline" size="sm" className="pixel-border">
+            <Link href="/">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Home
+            </Link>
+          </Button>
         </div>
 
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 uppercase tracking-widest">Client Reviews</h1>
-          <p className="text-lg text-foreground/80 max-w-2xl mx-auto mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4 uppercase tracking-wider sm:tracking-widest">Client Reviews</h1>
+          <p className="text-base sm:text-lg text-foreground/80 max-w-2xl mx-auto mb-4 px-2">
             Real reviews from real people who used View For You NYC to find their apartment. Every reviewer is a verified client with a real Instagram you can message.
           </p>
           <div className="flex items-center justify-center gap-2 mb-4">
@@ -148,7 +150,7 @@ export default function ReviewsPage() {
         ) : reviews.length === 0 ? (
           <p className="text-center text-muted-foreground py-12">No reviews yet. Be the first!</p>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-12">
             {reviews.map((review, i) => (
               <Card key={review.id || i} className="pixel-border">
                 <CardContent className="p-6">

@@ -17,7 +17,7 @@ import type { Review } from "@/lib/types";
 const NYCSkyline3D = dynamic(() => import("@/components/nyc-skyline-3d"), { ssr: false });
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-4xl font-bold text-primary mb-8 text-center uppercase tracking-widest">{children}</h2>
+  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6 sm:mb-8 text-center uppercase tracking-wider sm:tracking-widest">{children}</h2>
 );
 
 const Cloud = ({ style }: { style: React.CSSProperties }) => <div className="cloud" style={style} />;
@@ -48,23 +48,24 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       {/* HEADER */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm">
-        <Link href="/" className="flex items-center gap-2">
-            <Logo className="h-24 w-24" />
-            <h1 className="text-2xl font-bold text-primary hidden sm:block">VIEW FOR YOU NYC</h1>
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-3 sm:p-4 bg-background/80 backdrop-blur-sm">
+        <Link href="/" className="flex items-center gap-2 min-w-0">
+            <Logo className="h-16 w-16 sm:h-24 sm:w-24 shrink-0" />
+            <h1 className="text-lg sm:text-2xl font-bold text-primary hidden sm:block truncate">VIEW FOR YOU NYC</h1>
         </Link>
-        <div className="flex items-center gap-4">
-             <Button asChild variant="ghost">
+        <nav className="flex items-center gap-1 sm:gap-3">
+             <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm min-h-[44px] min-w-[44px]">
                 <Link href="/reviews">Reviews</Link>
             </Button>
-             <Button asChild variant="ghost">
+             <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm min-h-[44px] min-w-[44px] hidden sm:inline-flex">
                 <Link href="https://instagram.com/justrayid" target="_blank">Instagram</Link>
             </Button>
-             <Button onClick={() => setContactOpen(true)} className="bg-accent text-accent-foreground pixel-button hidden md:flex">
-                <MessageSquare className="mr-2 h-4 w-4" />
-                Get in Touch
+             <Button onClick={() => setContactOpen(true)} size="sm" className="bg-accent text-accent-foreground pixel-button text-xs sm:text-sm min-h-[44px]">
+                <MessageSquare className="mr-1 sm:mr-2 h-4 w-4" />
+                <span className="hidden sm:inline">Get in Touch</span>
+                <span className="sm:hidden">Contact</span>
             </Button>
-        </div>
+        </nav>
       </header>
 
       <main className="container mx-auto px-4 py-8 pt-24">
@@ -78,9 +79,9 @@ export default function Home() {
           </div>
 
           <div className="relative z-10 flex flex-col items-center">
-            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">View For You</h1>
-            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">NYC</h1>
-            <p className="max-w-2xl text-lg mb-8 text-orange-500 whitespace-nowrap">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">View For You</h1>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">NYC</h1>
+            <p className="max-w-2xl text-base sm:text-lg mb-8 text-orange-500 px-2">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
             <Button onClick={() => setContactOpen(true)} size="lg" className="bg-accent text-accent-foreground pixel-button">
                 <MessageSquare className="mr-2"/>
                 Book Your Tour
