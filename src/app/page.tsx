@@ -53,7 +53,7 @@ export default function Home() {
           <div className="relative z-10 flex flex-col items-center">
             <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary">View For You</h1>
             <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-wider text-primary mb-4">NYC</h1>
-            <p className="max-w-xl text-lg mb-8 text-orange-500">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
+            <p className="max-w-2xl text-lg mb-8 text-orange-500 whitespace-nowrap">Never rent an apartment sight unseen again. Your eyes and ears on the ground in NYC.</p>
             <Button asChild size="lg" className="bg-accent text-accent-foreground pixel-button">
                 <Link href="https://calendly.com/rayidam-g/apartment-tour" target="_blank">
                     <Calendar className="mr-2"/>
