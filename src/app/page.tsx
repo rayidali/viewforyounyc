@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import Link from "next/link";
-import { Check, Star, Video, Send, MapPin, MessageSquare, Instagram, User, Mail } from "lucide-react";
+import { Check, Star, Video, Send, MapPin, MessageSquare, Instagram, User, Mail, HelpCircle } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Logo from "@/components/logo";
 import dynamic from "next/dynamic";
 
@@ -214,6 +215,106 @@ export default function Home() {
                  </div>
                 <p className="text-lg text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
             </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mb-16" aria-labelledby="faq-heading">
+            <SectionTitle>Frequently Asked Questions</SectionTitle>
+            <Card className="pixel-border bg-card">
+                <CardContent className="p-6 md:p-8">
+                    <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="why-need-you">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> Why do I need you? Can&#39;t I just ask the landlord for videos or FaceTime?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                This is the most common question I get. Here&#39;s the reality: most property managers and landlords either won&#39;t send you videos at all, or they&#39;ll send you outdated, cherry-picked photos that make the place look way better than it actually is. Their loyalty is to sell the unit — mine isn&#39;t. I don&#39;t care whether you get the apartment or not, so you get an honest, unfiltered look. As for FaceTime — you&#39;d have to get really lucky for a property person to agree to that. And if it&#39;s an open house or they have multiple viewings lined up, there&#39;s no way they can hop on FaceTime with every interested renter. That&#39;s where I come in. I work for you, not for the property. I can show you everything in real time on FaceTime, and you can ask questions on the spot — something that&#39;s just not possible when you&#39;re looking at polished listing photos.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="is-this-legit">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> Is this legit?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                Yes. I&#39;m a real person living in Brooklyn. You can check out my Instagram <a href="https://instagram.com/justrayid" target="_blank" rel="noopener noreferrer" className="text-primary underline">@justrayid</a>, read the reviews on this page, and DM my past clients directly to verify. I&#39;m not hiding behind a brand — it&#39;s just me.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="what-do-i-get">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> What exactly do I get for $49?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                A detailed video walkthrough of the apartment covering everything you&#39;d want to see: rooms, windows, water pressure, natural light, the building hallway, and the surrounding neighborhood. You also get answers to any specific questions you have about the property. If you want, I can FaceTime you live from the apartment too — that&#39;s included.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="how-fast">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> How fast can you visit an apartment?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                It depends on how far the apartment is and what my availability looks like. If I&#39;m available and can make it in time when you message me, I can do it immediately. NYC moves fast and so do I.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="areas-covered">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> What areas of NYC do you cover?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                I cover most of NYC — Manhattan, Brooklyn, Queens, and the Bronx. Staten Island is the one exception since it&#39;s not easily accessible by subway. That said, if you&#39;re down to cover the Uber costs, I can make it happen there too.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="payment">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> How do I pay?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                I accept Zelle, CashApp, Venmo, and PayPal — Zelle and CashApp are preferred. Payment is split: half before I leave for the property, and the other half after the viewing is done.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="fake-listing">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> What if the listing is fake or looks nothing like the photos?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                That&#39;s literally why this service exists. I&#39;ll tell you exactly what I see — no sugarcoating. If something looks sketchy or way different from what was advertised, I&#39;ll let you know so you don&#39;t waste your money on an application fee.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="what-questions-not-to-ask">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> Are there questions I should ask the listing agent directly instead?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                Good question. Stuff that can be easily looked up or answered over text by the property person — like exact square footage, whether there&#39;s parking, move-in costs, or lease terms — I&#39;d suggest asking them directly. It&#39;s not that I can&#39;t ask, I absolutely will if you want me to, but it&#39;s redundant and slows things down. My time at the apartment is best spent showing you what you can&#39;t see from a listing: how the place actually looks, feels, sounds, and smells.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="past-clients">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> Can I talk to past clients?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                Absolutely. Check the reviews section above — those are real people with real Instagram handles. Feel free to message them directly.
+                            </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="broker">
+                            <AccordionTrigger className="text-left text-base font-bold">
+                                <span className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-primary shrink-0" /> Are you a real estate broker?</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-foreground/80 leading-relaxed">
+                                No. I&#39;m not a licensed broker and I don&#39;t negotiate leases or sign anything on your behalf. I&#39;m just a guy who lives in NYC and goes to look at the apartment for you. Think of me as your eyes and ears on the ground.
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                </CardContent>
+            </Card>
         </section>
 
       </main>

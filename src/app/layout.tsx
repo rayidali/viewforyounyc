@@ -94,12 +94,95 @@ export default function RootLayout({
     },
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "Why do I need an apartment viewing service? Can't I just ask the landlord for videos or FaceTime?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Most property managers and landlords either won't send you videos at all, or they'll send you outdated, cherry-picked photos that make the place look better than it is. Their loyalty is to sell the unit. View For You NYC works for you, not the property. At open houses or multiple viewings, landlords can't FaceTime every interested renter. We show you the apartment in real time on FaceTime so you can ask questions on the spot — something that's not possible with polished listing photos.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is View For You NYC legit?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Yes. View For You NYC is run by a real person living in Brooklyn. You can check out @justrayid on Instagram, read verified reviews, and DM past clients directly to confirm the service is real and helpful.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What do I get with a $49 apartment tour in NYC?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "A detailed video walkthrough covering rooms, windows, water pressure, natural light, building hallway, and the surrounding neighborhood. You also get answers to specific questions about the property and the option for a live FaceTime call from the apartment — all included.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How fast can you visit an apartment in NYC?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "It depends on distance and availability. If available and able to make it in time, same-day visits are possible. NYC moves fast and so does View For You.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What areas of NYC does View For You cover?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "View For You covers Manhattan, Brooklyn, Queens, and the Bronx. Staten Island is not covered by default since it's not subway-accessible, but can be arranged if you cover the Uber costs.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I pay for an apartment viewing in NYC?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Zelle, CashApp, Venmo, and PayPal are accepted — Zelle and CashApp are preferred. Payment is split: half before leaving for the property, and the other half after the viewing is complete.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What if the NYC apartment listing is fake or looks different from the photos?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "That's exactly why this service exists. View For You provides honest, unfiltered feedback. If something looks sketchy or different from what was advertised, you'll know before wasting money on an application fee.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What questions should I ask the listing agent instead of the apartment viewer?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Things that can be looked up or answered by text — like exact square footage, parking availability, move-in costs, or lease terms — are best asked to the property manager directly. The apartment viewing time is best spent showing you what you can't see from a listing: how the place actually looks, feels, sounds, and smells.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is View For You NYC a real estate broker?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "No. View For You NYC is not a licensed broker and does not negotiate leases or sign anything on your behalf. It is a viewing service — your eyes and ears on the ground in NYC.",
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en" className="dark">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
