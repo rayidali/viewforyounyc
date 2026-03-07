@@ -84,18 +84,18 @@ export default function Home() {
     if (!formName.trim() || !formReview.trim()) return;
     setSubmitting(true);
     try {
-      const newReview: Omit<Review, "id"> = {
+      const newReview: Record<string, unknown> = {
         name: formName.trim(),
         review: formReview.trim(),
         rating: formRating,
-        insta: formInsta.trim().replace("@", "") || undefined,
-        movingFrom: formMovingFrom.trim() || undefined,
-        heardFrom: formHeardFrom.trim() || undefined,
         verified: true,
         createdAt: Date.now(),
       };
+      if (formInsta.trim()) newReview.insta = formInsta.trim().replace("@", "");
+      if (formMovingFrom.trim()) newReview.movingFrom = formMovingFrom.trim();
+      if (formHeardFrom.trim()) newReview.heardFrom = formHeardFrom.trim();
       const docRef = await addDoc(collection(db, "reviews"), newReview);
-      setReviews(prev => [{ ...newReview, id: docRef.id }, ...prev]);
+      setReviews(prev => [{ ...newReview, id: docRef.id } as Review, ...prev]);
       setSubmitted(true);
     } catch {
       alert("Something went wrong submitting your review. Please try again.");
