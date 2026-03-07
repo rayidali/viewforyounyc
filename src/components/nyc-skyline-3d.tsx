@@ -287,10 +287,14 @@ function buildBuilding(def: BuildingDef, color: number, litProb: number): THREE.
 // ── Build a full layer ──────────────────────────────────────────────────
 function buildLayer(color: number, litProb: number): THREE.Group {
   const layer = new THREE.Group();
+  // Place sections from -SECTION_WIDTH to +3*SECTION_WIDTH so buildings
+  // exist on both sides of the camera from the very first frame
   const sections = [
+    ...createSkylineSection(-SECTION_WIDTH),
     ...createSkylineSection(0),
     ...createSkylineSection(SECTION_WIDTH),
     ...createSkylineSection(SECTION_WIDTH * 2),
+    ...createSkylineSection(SECTION_WIDTH * 3),
   ];
   for (const def of sections) {
     layer.add(buildBuilding(def, color, litProb));
@@ -363,20 +367,18 @@ export default function NYCSkyline3D() {
     camera.lookAt(15, 3, 0);
 
     // Layers at different z-depths and speeds
-    // Start each layer at a random mid-scroll offset so there's no visible "beginning"
+    // Buildings extend from -SECTION_WIDTH to +3*SECTION_WIDTH, so
+    // the camera (centered at x=15) always sees buildings on both sides
     const backLayer = buildLayer(COLORS.buildingLight, 0.2);
     backLayer.position.z = -3;
-    backLayer.position.x = -SECTION_WIDTH * 0.7;
     scene.add(backLayer);
 
     const midLayer = buildLayer(COLORS.buildingMid, 0.3);
     midLayer.position.z = -1;
-    midLayer.position.x = -SECTION_WIDTH * 0.4;
     scene.add(midLayer);
 
     const frontLayer = buildLayer(COLORS.buildingDark, 0.4);
     frontLayer.position.z = 1;
-    frontLayer.position.x = -SECTION_WIDTH * 0.1;
     scene.add(frontLayer);
 
     // Stars
