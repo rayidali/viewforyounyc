@@ -6,8 +6,8 @@ const Logo = ({ className, ...props }: React.ComponentProps<typeof Image>) => {
     <Image
       src="https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png"
       alt="View For You NYC Logo"
-      width={32}
-      height={32}
+      width={96}
+      height={96}
       className={cn("h-8 w-8", className)}
       {...props}
     />
