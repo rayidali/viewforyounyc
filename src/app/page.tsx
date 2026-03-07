@@ -1,15 +1,20 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { Check, Star, Video, Send, MapPin, MessageSquare, Instagram, User, Mail, HelpCircle } from "lucide-react";
+import { Check, Star, Video, Send, MapPin, MessageSquare, Instagram, User, Mail, HelpCircle, Loader2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Logo from "@/components/logo";
 import dynamic from "next/dynamic";
+import { db } from "@/lib/firebase";
+import { collection, addDoc, getDocs, query, orderBy, deleteDoc, doc } from "firebase/firestore";
 
 const NYCSkyline3D = dynamic(() => import("@/components/nyc-skyline-3d"), { ssr: false });
 
@@ -19,8 +24,105 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 
 const Cloud = ({ style }: { style: React.CSSProperties }) => <div className="cloud" style={style} />;
 
+interface Review {
+  id?: string;
+  name: string;
+  review: string;
+  rating: number;
+  insta?: string;
+  movingFrom?: string;
+  heardFrom?: string;
+  createdAt: number;
+}
+
+const SEED_REVIEWS: Review[] = [
+  { name: "Pablo", review: "View For You helped me and my roommate a lot while looking for a place being from out of town. If you are moving from out of town and don't know how to look for apartments, try View For You!", rating: 5, insta: "lpablopadres", createdAt: 0 },
+  { name: "Mia", review: "very honest, reliable, and patient. makes the process very easy. Without him I wouldn't have got an apartment!", rating: 5, insta: "sansvisagess", createdAt: 1 },
+];
+
+const ACCESS_CODE = "RAYIDNYC786";
+
 export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [codeVerified, setCodeVerified] = useState(false);
+  const [codeInput, setCodeInput] = useState("");
+  const [codeError, setCodeError] = useState(false);
+  const [reviews, setReviews] = useState<Review[]>(SEED_REVIEWS);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  // Form state
+  const [formName, setFormName] = useState("");
+  const [formRating, setFormRating] = useState(5);
+  const [formReview, setFormReview] = useState("");
+  const [formInsta, setFormInsta] = useState("");
+  const [formMovingFrom, setFormMovingFrom] = useState("");
+  const [formHeardFrom, setFormHeardFrom] = useState("");
+
+  // Fetch reviews from Firestore
+  useEffect(() => {
+    async function fetchReviews() {
+      try {
+        const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+        if (!snapshot.empty) {
+          const firestoreReviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Review));
+          setReviews([...firestoreReviews, ...SEED_REVIEWS]);
+        }
+      } catch {
+        // Firestore not configured yet — just show seed reviews
+      }
+    }
+    fetchReviews();
+  }, []);
+
+  function handleCodeSubmit() {
+    if (codeInput.trim().toUpperCase() === ACCESS_CODE) {
+      setCodeVerified(true);
+      setCodeError(false);
+    } else {
+      setCodeError(true);
+    }
+  }
+
+  async function handleReviewSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!formName.trim() || !formReview.trim()) return;
+    setSubmitting(true);
+    try {
+      const newReview: Omit<Review, "id"> = {
+        name: formName.trim(),
+        review: formReview.trim(),
+        rating: formRating,
+        insta: formInsta.trim().replace("@", "") || undefined,
+        movingFrom: formMovingFrom.trim() || undefined,
+        heardFrom: formHeardFrom.trim() || undefined,
+        createdAt: Date.now(),
+      };
+      const docRef = await addDoc(collection(db, "reviews"), newReview);
+      setReviews(prev => [{ ...newReview, id: docRef.id }, ...prev]);
+      setSubmitted(true);
+    } catch {
+      alert("Something went wrong submitting your review. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function resetReviewModal() {
+    setReviewModalOpen(false);
+    setCodeVerified(false);
+    setCodeInput("");
+    setCodeError(false);
+    setSubmitted(false);
+    setFormName("");
+    setFormRating(5);
+    setFormReview("");
+    setFormInsta("");
+    setFormMovingFrom("");
+    setFormHeardFrom("");
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
@@ -195,25 +297,33 @@ export default function Home() {
             <div>
                  <SectionTitle>Reviews</SectionTitle>
                  <div className="space-y-4">
-                     {[
-                        { name: "Pablo", review: "View For You helped me and my roommate a lot while looking for a place being from out of town. If you are moving from out of town and don’t know how to look for apartments, try View For You!", insta: "lpablopadres" },
-                        { name: "Mia", review: "very honest, reliable, and patient. makes the process very easy. Without him I wouldn't have got an apartment!", insta: "sansvisagess" },
-                     ].map((review, i) => (
-                        <Card key={i} className="pixel-border">
+                     {reviews.map((review, i) => (
+                        <Card key={review.id || i} className="pixel-border">
                             <CardContent className="p-4">
                                 <div className="flex mb-2">
-                                    {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 text-accent fill-accent" />)}
+                                    {[...Array(5)].map((_, j) => <Star key={j} className={`h-4 w-4 ${j < review.rating ? "text-accent fill-accent" : "text-muted"}`} />)}
                                 </div>
-                                <p className="text-foreground/80 text-sm mb-2">"{review.review}"</p>
+                                <p className="text-foreground/80 text-sm mb-2">&ldquo;{review.review}&rdquo;</p>
                                 <div className="text-right">
                                   <p className="font-bold text-primary text-sm">- {review.name}</p>
-                                  <Link href={`https://instagram.com/${review.insta}`} target="_blank" className="text-sm text-muted-foreground hover:underline">@{review.insta}</Link>
+                                  {review.insta && (
+                                    <Link href={`https://instagram.com/${review.insta}`} target="_blank" className="text-sm text-muted-foreground hover:underline">@{review.insta}</Link>
+                                  )}
+                                  {review.movingFrom && (
+                                    <p className="text-xs text-muted-foreground">Moving from {review.movingFrom}</p>
+                                  )}
                                 </div>
                             </CardContent>
                         </Card>
                      ))}
                  </div>
-                <p className="text-lg text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I'm legit and this is indeed a helpful service.</p>
+                <p className="text-lg text-muted-foreground mt-4 text-center">These are real people, not bots. You can text them on their mentioned Insta to confirm that I{"’"}m legit and this is indeed a helpful service.</p>
+                <div className="text-center mt-4">
+                  <Button onClick={() => setReviewModalOpen(true)} className="pixel-button bg-primary text-primary-foreground">
+                    <Star className="mr-2 h-4 w-4" />
+                    Leave a Review
+                  </Button>
+                </div>
             </div>
         </section>
 
@@ -350,6 +460,93 @@ export default function Home() {
               </Button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* REVIEW MODAL */}
+      <Dialog open={reviewModalOpen} onOpenChange={(open) => { if (!open) resetReviewModal(); else setReviewModalOpen(true); }}>
+        <DialogContent className="pixel-border bg-card sm:max-w-md max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="text-center sm:text-center">
+            <DialogTitle className="text-2xl font-bold text-primary uppercase tracking-wider">
+              {submitted ? "Thank You!" : codeVerified ? "Leave a Review" : "Enter Your Code"}
+            </DialogTitle>
+            <DialogDescription className="text-foreground/80">
+              {submitted
+                ? "Your review is now live on the site."
+                : codeVerified
+                ? "Tell others about your experience."
+                : "Enter the code Rayid gave you to leave a review."}
+            </DialogDescription>
+          </DialogHeader>
+
+          {!codeVerified && !submitted && (
+            <div className="flex flex-col gap-3 pt-2">
+              <Input
+                placeholder="Enter code..."
+                value={codeInput}
+                onChange={(e) => { setCodeInput(e.target.value); setCodeError(false); }}
+                onKeyDown={(e) => e.key === "Enter" && handleCodeSubmit()}
+                className={codeError ? "border-destructive" : ""}
+              />
+              {codeError && <p className="text-sm text-destructive">Invalid code. Please try again.</p>}
+              <Button onClick={handleCodeSubmit} className="pixel-button bg-accent text-accent-foreground w-full">
+                Verify Code
+              </Button>
+            </div>
+          )}
+
+          {codeVerified && !submitted && (
+            <form onSubmit={handleReviewSubmit} className="flex flex-col gap-4 pt-2">
+              <div>
+                <Label htmlFor="review-name">Name *</Label>
+                <Input id="review-name" placeholder="Your name" value={formName} onChange={(e) => setFormName(e.target.value)} required />
+              </div>
+
+              <div>
+                <Label>Rating *</Label>
+                <div className="flex gap-1 mt-1">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button key={star} type="button" onClick={() => setFormRating(star)} className="focus:outline-none">
+                      <Star className={`h-6 w-6 cursor-pointer transition-colors ${star <= formRating ? "text-accent fill-accent" : "text-muted hover:text-accent/50"}`} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="review-text">Your Review *</Label>
+                <Textarea id="review-text" placeholder="How was your experience?" value={formReview} onChange={(e) => setFormReview(e.target.value)} required rows={4} />
+              </div>
+
+              <div>
+                <Label htmlFor="review-moving">Where are you moving from?</Label>
+                <Input id="review-moving" placeholder="e.g. California, Texas, abroad..." value={formMovingFrom} onChange={(e) => setFormMovingFrom(e.target.value)} />
+              </div>
+
+              <div>
+                <Label htmlFor="review-heard">How did you hear about View For You?</Label>
+                <Input id="review-heard" placeholder="e.g. TikTok, Instagram, Reddit, a friend..." value={formHeardFrom} onChange={(e) => setFormHeardFrom(e.target.value)} />
+              </div>
+
+              <div>
+                <Label htmlFor="review-insta">Instagram handle (optional)</Label>
+                <Input id="review-insta" placeholder="@yourhandle" value={formInsta} onChange={(e) => setFormInsta(e.target.value)} />
+              </div>
+
+              <Button type="submit" disabled={submitting} className="pixel-button bg-accent text-accent-foreground w-full">
+                {submitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting...</> : "Submit Review"}
+              </Button>
+            </form>
+          )}
+
+          {submitted && (
+            <div className="text-center pt-2">
+              <p className="text-foreground/80 mb-4">Your review is live! Thanks for helping others find View For You.</p>
+              <Button onClick={resetReviewModal} className="pixel-button bg-accent text-accent-foreground">
+                Close
+              </Button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
