@@ -47,6 +47,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://viewforyounyc.com',
   },
+  icons: {
+    icon: 'https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png',
+    apple: 'https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png',
+  },
   robots: {
     index: true,
     follow: true,
@@ -64,7 +68,7 @@ export default function RootLayout({
     name: 'View For You NYC',
     description: 'Pay someone to view an apartment for you in NYC. We provide in-person apartment tours with HD video walkthroughs on your behalf.',
     url: 'https://viewforyounyc.com',
-    logo: 'https://i.postimg.cc/Wb1H6zcy/image.png',
+    logo: 'https://i.postimg.cc/QtMMNHtJ/Minimalist-Circular-Logo.png',
     image: 'https://i.postimg.cc/Wb1H6zcy/image.png',
     areaServed: {
       '@type': 'City',
