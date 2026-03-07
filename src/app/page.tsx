@@ -42,7 +42,7 @@ export default function Home() {
 
       <main className="container mx-auto px-4 py-8 pt-24">
         {/* HERO */}
-        <section className="relative h-[50vh] flex flex-col items-center justify-center text-center overflow-hidden p-4 mb-16">
+        <section className="relative h-[50vh] flex flex-col items-center justify-start text-center overflow-hidden p-4 pt-8 mb-16">
           <div className="absolute inset-0 z-0">
              <Cloud style={{ top: '10%', animationDelay: '0s' }} />
              <Cloud style={{ top: '20%', left: '70vw', width: '120px', animationDelay: '5s' }} />
