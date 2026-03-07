@@ -161,7 +161,7 @@ export default function Home() {
                                 {") and have been unemployed for over a year now. So I started this side hustle."}
                             </p>
                             <p className="text-foreground/80">
-                                {"I know how stressful apartment hunting in NYC can be — especially when you're not here yet. I figured I could put my free time to good use by helping people like you see apartments in person, so you don't have to fly out for every listing. That's how View For You was born."}
+                                {"I know how stressful apartment hunting in NYC can be, especially when you're not here yet. I figured I could put my free time to good use by helping people like you see apartments in person, so you don't have to fly out for every listing. That's how View For You was born."}
                             </p>
                         </div>
                     </div>
