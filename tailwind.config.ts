@@ -17,11 +17,23 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['"VT323"', 'monospace'],
-        headline: ['"VT323"', 'monospace'],
-        code: ['"Source Code Pro"', 'monospace'],
+        body: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        headline: ['var(--font-display)', '"Arial Black"', 'sans-serif'],
+        hand: ['var(--font-hand)', 'cursive'],
+        code: ['ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
+        // "Desk in Brooklyn" palette (keep in sync with :root in globals.css)
+        ink: '#1e1a15',
+        paper: '#fbf5e4',
+        'paper-shade': '#f0e5c8',
+        mat: '#2f7049',
+        'mat-deep': '#1f4a32',
+        tomato: '#c13f27',
+        mustard: '#f3d54e',
+        leaf: '#4d8a2f',
+        pen: '#0e59c3',
+        blush: '#f6b9c4',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

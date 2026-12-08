@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "View For You NYC Reviews | Real Client Testimonials",
@@ -18,15 +19,15 @@ export const metadata: Metadata = {
     title: "View For You NYC Reviews | Real Client Testimonials",
     description:
       "Read verified reviews from real clients who used View For You NYC to find their apartment. Every reviewer is a real person with a real Instagram.",
-    url: "https://viewforyounyc.com/reviews",
-    siteName: "View For You NYC",
+    url: "/reviews",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://i.postimg.cc/Wb1H6zcy/image.png",
-        width: 512,
-        height: 512,
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
         alt: "View For You NYC Reviews",
       },
     ],
@@ -36,10 +37,10 @@ export const metadata: Metadata = {
     title: "View For You NYC Reviews | Real Client Testimonials",
     description:
       "Read verified reviews from real clients. Every reviewer is a real person you can message on Instagram.",
-    images: ["https://i.postimg.cc/Wb1H6zcy/image.png"],
+    images: ["/og.jpg"],
   },
   alternates: {
-    canonical: "https://viewforyounyc.com/reviews",
+    canonical: "/reviews",
   },
   robots: {
     index: true,
